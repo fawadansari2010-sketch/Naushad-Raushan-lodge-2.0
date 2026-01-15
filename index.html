@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Naushad Roushan Lodge</title>
+<title>Naushad Roushan Lodge V2</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#4f46e5">
 
@@ -148,6 +148,8 @@ document.addEventListener('click', function (e) {
   setTimeout(() => ripple.remove(), 600);
 });
 
+// NAMESPACED KEYS FOR VERSION 2
+const KEY_PREFIX = "NRL_V2_";
 const menu=document.getElementById("menu");
 const menuBtn=document.getElementById("menuBtn");
 const monthPicker=document.getElementById("monthPicker");
@@ -155,45 +157,44 @@ const list=document.getElementById("list");
 const search=document.getElementById("search");
 const importFileInput = document.getElementById("importFile");
 
-let currentMonth=localStorage.getItem("currentMonth")||new Date().toISOString().slice(0,7);
-let data=JSON.parse(localStorage.getItem("data_"+currentMonth)||"[]");
-let dark=localStorage.getItem("dark")==="true";
+let currentMonth = localStorage.getItem(KEY_PREFIX + "currentMonth") || new Date().toISOString().slice(0,7);
+let data = JSON.parse(localStorage.getItem(KEY_PREFIX + "data_" + currentMonth) || "[]");
+let dark = localStorage.getItem(KEY_PREFIX + "dark") === "true";
 
-monthPicker.value=currentMonth;
-if(dark)document.body.classList.add("dark");
+monthPicker.value = currentMonth;
+if(dark) document.body.classList.add("dark");
 
 function genAdmission(){
-  const key="nr_counter_"+currentMonth;
-  let n=(+localStorage.getItem(key)||0)+1;
-  localStorage.setItem(key,n);
+  const key = KEY_PREFIX + "counter_" + currentMonth;
+  let n = (+localStorage.getItem(key) || 0) + 1;
+  localStorage.setItem(key, n);
   return `NR-${currentMonth.replace("-","")}-${String(n).padStart(3,"0")}`;
 }
 
 function save(){
-  localStorage.setItem("currentMonth",currentMonth);
-  localStorage.setItem("data_"+currentMonth,JSON.stringify(data));
-  localStorage.setItem("dark",dark);
-  // Popup removed as requested
+  localStorage.setItem(KEY_PREFIX + "currentMonth", currentMonth);
+  localStorage.setItem(KEY_PREFIX + "data_" + currentMonth, JSON.stringify(data));
+  localStorage.setItem(KEY_PREFIX + "dark", dark);
 }
 
 function addStudent(){
   data.push({
-    admissionNo:genAdmission(),
-    name:"", father:"", joinDate:new Date().toISOString().slice(0,10), dob:"",
+    admissionNo: genAdmission(),
+    name:"", father:"", joinDate: new Date().toISOString().slice(0,10), dob:"",
     mobile:"", aadhaar:"",
     vill:"", post:"", pin:"", ps:"", dist:"", parentMob:"",
     college:"", company:"", class:"", session:"", refName:"", refMob:"",
-    photo:"", open:true
+    photo:"", open: true
   });
-  save();render();
+  save(); render();
 }
 
 function render(){
   list.innerHTML="";
-  const q=search.value.toLowerCase();
-  data.forEach((s,i)=>{
-    if(q && !s.name.toLowerCase().includes(q))return;
-    list.innerHTML+=`
+  const q = search.value.toLowerCase();
+  data.forEach((s, i) => {
+    if(q && !s.name.toLowerCase().includes(q)) return;
+    list.innerHTML += `
     <div class="card">
       <div class="row">
         <b>${i+1}</b>
@@ -208,20 +209,20 @@ function render(){
         <div class="row"><input type="date" value="${s.joinDate}" oninput="u(${i},'joinDate',this.value)">
         <input placeholder="DOB" value="${s.dob||''}" oninput="u(${i},'dob',this.value)"></div>
         <div class="row"><input placeholder="Village" value="${s.vill||''}" oninput="u(${i},'vill',this.value)">
-        <input placeholder="Post" value="${s.post||''}" oninput=\"u(${i},'post',this.value)\"></div>
-        <div class="row"><input placeholder="Pin" value="${s.pin||''}" oninput=\"u(${i},'pin',this.value)\">
-        <input placeholder="PS" value="${s.ps||''}" oninput=\"u(${i},'ps',this.value)\"></div>
-        <div class="row"><input placeholder="Dist" value="${s.dist||''}" oninput=\"u(${i},'dist',this.value)\">
-        <input placeholder="Mobile" value="${s.mobile}" oninput=\"u(${i},'mobile',this.value)\"></div>
-        <input placeholder="Parents Mob" value="${s.parentMob||''}" oninput=\"u(${i},'parentMob',this.value)\">
-        <input placeholder="College/Coaching" value="${s.college||''}" oninput=\"u(${i},'college',this.value)\">
-        <div class="row"><input placeholder="Class" value="${s.class||''}" oninput=\"u(${i},'class',this.value)\">
-        <input placeholder="Session" value="${s.session||''}" oninput=\"u(${i},'session',this.value)\"></div>
-        <div class="row"><input placeholder="Ref Name" value="${s.refName||''}" oninput=\"u(${i},'refName',this.value)\">
-        <input placeholder="Ref Mob" value="${s.refMob||''}" oninput=\"u(${i},'refMob',this.value)\"></div>
-        <input placeholder="Aadhaar" value="${s.aadhaar}" oninput=\"u(${i},'aadhaar',this.value)\">
+        <input placeholder="Post" value="${s.post||''}" oninput="u(${i},'post',this.value)"></div>
+        <div class="row"><input placeholder="Pin" value="${s.pin||''}" oninput="u(${i},'pin',this.value)">
+        <input placeholder="PS" value="${s.ps||''}" oninput="u(${i},'ps',this.value)"></div>
+        <div class="row"><input placeholder="Dist" value="${s.dist||''}" oninput="u(${i},'dist',this.value)">
+        <input placeholder="Mobile" value="${s.mobile}" oninput="u(${i},'mobile',this.value)"></div>
+        <input placeholder="Parents Mob" value="${s.parentMob||''}" oninput="u(${i},'parentMob',this.value)">
+        <input placeholder="College/Coaching" value="${s.college||''}" oninput="u(${i},'college',this.value)">
+        <div class="row"><input placeholder="Class" value="${s.class||''}" oninput="u(${i},'class',this.value)">
+        <input placeholder="Session" value="${s.session||''}" oninput="u(${i},'session',this.value)"></div>
+        <div class="row"><input placeholder="Ref Name" value="${s.refName||''}" oninput="u(${i},'refName',this.value)">
+        <input placeholder="Ref Mob" value="${s.refMob||''}" oninput="u(${i},'refMob',this.value)"></div>
+        <input placeholder="Aadhaar" value="${s.aadhaar}" oninput="u(${i},'aadhaar',this.value)">
         <input type="file" accept="image/*" onchange="photo(event,${i})">
-        ${s.photo?`<img src="${s.photo}" class="photo">`:""}
+        ${s.photo ? `<img src="${s.photo}" class="photo">` : ""}
         <button onclick="studentPDF(${i})">📄 Admission Record</button>
         <button style="background:#be123c" onclick="del(${i})">Delete</button>
       </div>
@@ -229,17 +230,10 @@ function render(){
   });
 }
 
-const u=(i,k,v)=>{data[i][k]=v;save()}
-const t=i=>{data[i].open=!data[i].open;render()}
+const u = (i,k,v) => { data[i][k]=v; save(); }
+const t = i => { data[i].open = !data[i].open; render(); }
+const del = i => { data.splice(i,1); save(); render(); }
 
-// Popup removed from delete single item
-const del=i=>{
-  data.splice(i,1);
-  save();
-  render();
-}
-
-// Function to delete all data for current month (No popup)
 function deleteAll(){
   data = [];
   save();
@@ -248,38 +242,55 @@ function deleteAll(){
 }
 
 function photo(e,i){
-  const r=new FileReader();
-  r.onload=()=>{data[i].photo=r.result;save();render()}
+  const r = new FileReader();
+  r.onload = () => { data[i].photo = r.result; save(); render(); }
   if(e.target.files[0]) r.readAsDataURL(e.target.files[0]);
 }
 
-menuBtn.onclick=e=>{
+menuBtn.onclick = e => {
   menu.style.display = menu.style.display === "block" ? "none" : "block";
-  const b=menuBtn.getBoundingClientRect();
-  menu.style.top=b.bottom+8+"px";
+  const b = menuBtn.getBoundingClientRect();
+  menu.style.top = b.bottom + 8 + "px";
   e.stopPropagation();
 };
-window.onclick=e=>{if(!menu.contains(e.target))menu.style.display="none"};
+window.onclick = e => { if(!menu.contains(e.target)) menu.style.display="none" };
 
-function toggleDark(){dark=!dark;document.body.classList.toggle("dark");save()}
-function changeMonth(){save();currentMonth=monthPicker.value;data=JSON.parse(localStorage.getItem("data_"+currentMonth)||"[]");render();menu.style.display="none"}
+function toggleDark(){ dark = !dark; document.body.classList.toggle("dark"); save(); }
+
+function changeMonth(){
+  save();
+  currentMonth = monthPicker.value;
+  // Fixing the Read logic for month change
+  const savedData = localStorage.getItem(KEY_PREFIX + "data_" + currentMonth);
+  data = savedData ? JSON.parse(savedData) : [];
+  render();
+  menu.style.display = "none";
+}
 
 function exportBackup(){
-  const blob=new Blob([JSON.stringify({month:currentMonth,data})]);
-  const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
-  a.download=`Lodge_Backup_${currentMonth}.json`;a.click();
+  const blob = new Blob([JSON.stringify({ month: currentMonth, data })]);
+  const a = document.createElement("a"); 
+  a.href = URL.createObjectURL(blob);
+  a.download = `Lodge_V2_Backup_${currentMonth}.json`; 
+  a.click();
 }
-function importBackup(){importFileInput.click()}
-importFileInput.onchange=e=>{
-  const r=new FileReader();
-  r.onload=()=>{data=JSON.parse(r.result).data||[];save();render()}
+
+function importBackup(){ importFileInput.click(); }
+importFileInput.onchange = e => {
+  const r = new FileReader();
+  r.onload = () => {
+    const imported = JSON.parse(r.result);
+    data = imported.data || [];
+    save();
+    render();
+  }
   if(e.target.files[0]) r.readAsText(e.target.files[0]);
 };
 
 async function studentPDF(i){
-  const {jsPDF}=window.jspdf;
-  const s=data[i];
-  const d=new jsPDF();
+  const {jsPDF} = window.jspdf;
+  const s = data[i];
+  const d = new jsPDF();
   d.setFontSize(22); d.setFont("helvetica", "bold");
   d.text("NAUSHAD ROSHAN LODGE HAZARIBAGH", 105, 20, {align:"center"});
   d.setDrawColor(0); d.roundedRect(145, 30, 45, 55, 3, 3);
